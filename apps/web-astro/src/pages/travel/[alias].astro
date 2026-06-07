@@ -1,0 +1,29 @@
+---
+export async function getStaticPaths() {
+    const res = await fetch(`http://localhost:8000/travels`);
+    if (!res.ok) {
+        console.error("Failed to fetch travels", res.status);
+        return [];
+    }
+
+    const sites = await res.json();
+    console.log(sites);
+    return sites.data.map((site) => ({
+        params: { alias: String(site.alias) },
+        props: { site },
+    }));
+}
+
+const { site } = Astro.props;
+---
+
+<html lang="ru">
+    <head>
+        <title>hi</title>
+    </head>
+    <body>
+        <main>
+            {site}
+        </main>
+    </body>
+</html>
